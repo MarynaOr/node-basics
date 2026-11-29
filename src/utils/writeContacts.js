@@ -3,8 +3,7 @@ import fs from 'node:fs/promises';
 
 export const writeContacts = async updatedContacts => {
   try {
-    const dataToWrite = updatedContacts !== undefined ? updatedContacts : [];
-    const writeDB = JSON.stringify(dataToWrite, null, 2);
+    const writeDB = JSON.stringify(updatedContacts, null, 2);
     await fs.writeFile(PATH_DB, writeDB);
   } catch (err) {
     console.error('Error:', err);
