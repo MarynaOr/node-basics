@@ -1,9 +1,20 @@
+import { createFakeContact } from '../utils/createFakeContact.js';
+import { writeContacts } from '../utils/writeContacts.js';
+import { readContacts } from '../utils/readContacts.js';
+
 const generateContacts = async number => {
-  const some = 'some';
-  console.log(some);
+  const contact = await readContacts();
+  for (let i = 0; i < number; i++) {
+    contact.push(createFakeContact());
+  }
+  try {
+    await writeContacts(contact);
+  } catch (error) {
+    console.error('Error generate contact: ', error);
+  }
 };
 
-generateContacts();
+generateContacts(2);
 
 //У файлі src/scripts/generateContacts.js опишіть функцію
 //  generateContacts. Вона має за допомогою функції
