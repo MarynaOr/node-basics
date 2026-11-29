@@ -1,4 +1,4 @@
-import { PATH_DB } from '../../src/contants/contants.js';
+import { PATH_DB } from '../contants/contants.js';
 import fs from 'node:fs/promises';
 
 export const readContacts = async () => {
@@ -6,7 +6,7 @@ export const readContacts = async () => {
     const readDB = await fs.readFile(PATH_DB, 'utf-8');
     return JSON.parse(readDB);
   } catch (err) {
-    console.error('Error:', err);
+    console.error('Error read contact:', err);
   }
 };
 readContacts();

@@ -1,4 +1,4 @@
-import { PATH_DB } from '../../src/contants/contants.js';
+import { PATH_DB } from '../contants/contants.js';
 import fs from 'node:fs/promises';
 
 export const writeContacts = async updatedContacts => {
@@ -9,7 +9,7 @@ export const writeContacts = async updatedContacts => {
     console.error('Error:', err);
   }
 };
-writeContacts();
+// writeContacts();
 //У файлі src/utils/writeContacts.js опишіть утилітну функцію writeContacts.
 //  Вона має записувати дані у файл src/db/db.json.
 // Функція повинна коректно приймати дані як параметр та
