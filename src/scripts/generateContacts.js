@@ -4,14 +4,23 @@ import { readContacts } from '../utils/readContacts.js';
 
 const generateContacts = async number => {
   const contact = await readContacts();
-  for (let i = 0; i < number; i++) {
-    contact.push(createFakeContact());
-  }
+  const generateContact = Array(number).fill(0).map(createFakeContact);
+
   try {
-    await writeContacts(contact);
+    // generateContact.push(contact);
+    await writeContacts([...contact, ...generateContact]);
   } catch (error) {
     console.error('Error generate contact: ', error);
   }
+  // const contact = await readContacts();
+  // for (let i = 0; i < number; i++) {
+  //   contact.push(createFakeContact());
+  // }
+  // try {
+  //   await writeContacts(contact);
+  // } catch (error) {
+  //   console.error('Error generate contact: ', error);
+  // }
 };
 
 generateContacts(2);
