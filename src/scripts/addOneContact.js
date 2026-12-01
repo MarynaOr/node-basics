@@ -4,12 +4,17 @@ import { writeContacts } from '../utils/writeContacts.js';
 
 export const addOneContact = async () => {
   const oneContact = await readContacts();
-  oneContact.push(createFakeContact());
-  try {
-    await writeContacts(oneContact);
-  } catch (error) {
-    console.error('Error add one contact:', error);
-  }
+  const newContact = createFakeContact();
+
+  writeContacts([...oneContact, newContact]);
+
+  // const oneContact = await readContacts();
+  // oneContact.push(createFakeContact());
+  // try {
+  //   await writeContacts(oneContact);
+  // } catch (error) {
+  //   console.error('Error add one contact:', error);
+  // }
 };
 
 addOneContact();
