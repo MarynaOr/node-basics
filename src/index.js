@@ -1,9 +1,14 @@
-// import { lessonFirst } from './moduleOne/lesson-1.js';
-import { lessTwo } from './moduleOne/lessonTwo.js';
+import { runTask } from './runTasks.js';
+import express from 'express';
 
-const runTask = async () => {
-  //   await lessonFirst();
-  await lessTwo();
+const runPort = () => {
+  const app = express();
+  const PORT = 3000;
+
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
 };
 
 await runTask();
+runPort();
