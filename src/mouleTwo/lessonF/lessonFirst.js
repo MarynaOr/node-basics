@@ -1,4 +1,4 @@
 export const lessonFirst = async () => {
-  console.log('Hello world!');
+  console.log('Hello world');
 };
 lessonFirst();
