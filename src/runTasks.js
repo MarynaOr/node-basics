@@ -1,7 +1,7 @@
-import { lessonFirst } from './mouleTwo/lessonF/lessonFirst.js';
+// import { lessonFirst } from './mouleTwo/lessonF/lessonFirst.js';
 
 export const runTask = async () => {
-  lessonFirst;
+  // lessonFirst;
 };
 
 await runTask();
