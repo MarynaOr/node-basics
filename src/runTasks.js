@@ -2,6 +2,7 @@
 
 export const runTask = async () => {
   // lessonFirst;
+  console.log('Hello');
 };
 
 await runTask();
