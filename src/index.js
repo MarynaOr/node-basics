@@ -4,7 +4,6 @@ import express from 'express';
 const runPort = () => {
   const app = express();
   const PORT = 3000;
-  console.log('3000');
 
   app.use(express.json());
 
