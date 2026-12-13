@@ -1,11 +1,15 @@
 import { runTask } from './runTasks.js';
 import express from 'express';
+import pino from 'pino-http';
+import cors from 'cors';
 
 const runPort = () => {
   const app = express();
   const PORT = 3000;
 
   app.use(express.json());
+  app.use(pino({ transport: { target: 'pino-pretty' } }));
+  app.use(cors());
 
   app.use((req, res, next) => {
     console.log(`Time: ${new Date().toLocaleString()}`);
@@ -13,6 +17,10 @@ const runPort = () => {
   });
   app.get('/', (req, res) => {
     res.json({ message: 'Polinochka-wriednolinochka  🥰' });
+  });
+
+  app.use((req, res) => {
+    res.status(404).json({ message: 'Not found' });
   });
 
   app.use((err, req, res, next) => {
